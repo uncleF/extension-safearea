@@ -7,7 +7,7 @@ brief: Extension to change the view of a game to fit into the safe area on iOS a
 
 Simple native extension library for Defold that will change the view/ of a game to fit into the safe area on iOS and Android devices with notch.
 
-NOTE: Works on Android phones with API 28+.
+NOTE: Works on Android phones with API 28+. In multi-window mode (split screen, freeform windows) it also works on API 24+ and includes the visible system bars, because Android doesn't apply immersive mode there.
 
 ## Installation
 To use this library in your Defold project, add the following URL to your `game.project` dependencies:
@@ -71,5 +71,6 @@ safearea.set_background_color(vmath.vector4(0,0,0,0))
 -- Status is one of the following values:
 -- safearea.STATUS_OK - value is avaliable and valid, you may fully trust it.
 -- safearea.STATUS_NOT_AVAILABLE - functionality isn't available on this platform or OS version. Values will be 0
+-- On Android, a window that doesn't overlap a display cutout gets STATUS_OK with zero insets.
 -- safearea.STATUS_NOT_READY_YET - values aren't ready yet. Depends on platform and OS it may take a while (usually up to 200ms) to be ready, check later. Values will be 0
 ```
